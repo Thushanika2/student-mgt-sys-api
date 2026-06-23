@@ -6,6 +6,18 @@ from app.models.register_model import Student
 
  
 
+from werkzeug.security import generate_password_hash
+
+ 
+
+def set_password(password):
+
+        password = generate_password_hash(password)
+
+        return password
+
+ 
+
 def _validate_student_payload(data, student_id=None):
 
     errors = []
@@ -39,6 +51,46 @@ def _validate_student_payload(data, student_id=None):
 
 
 
+def set_password(password):
+
+        password = generate_password_hash(password)
+
+        return password
+
+ 
+
+def _validate_student_payload(data, student_id=None):
+
+    errors = []
+
+    if not data:
+
+        return ["Request body is required."]
+
+ 
+
+    email = data.get("email")
+
+    if email is None or str(email).strip() == "":
+
+        errors.append("email is required.")
+
+    elif str(email).strip():
+
+        q = Student.query.filter(Student.email == str(email).strip())
+
+        if student_id:
+
+            q = q.filter(Student.id != student_id)
+
+        if q.first():
+
+            errors.append("Email address already exists.")
+
+    return errors
+
+ 
+
 def create_student():
 
     data = request.get_json(silent=True)
@@ -59,7 +111,9 @@ def create_student():
 
             email=data.get("email").strip(),
 
-            password=data.get("password").strip()
+            password=set_password(data.get("password")).strip()
+
+            
 
         )
 
