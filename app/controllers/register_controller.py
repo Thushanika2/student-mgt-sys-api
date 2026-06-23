@@ -57,9 +57,9 @@ def create_student():
 
         student = Student(
 
-            email=data.get("email").strip()
+            email=data.get("email").strip(),
 
-            
+            password=data.get("password").strip()
 
         )
 

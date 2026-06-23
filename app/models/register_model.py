@@ -8,7 +8,7 @@ class Student(db.Model):
 
     email = db.Column(db.String(100), nullable=False, unique=True)
 
-    password=db.Column(db.Text())
+    password=db.Column(db.Text(),nullable=False)
 
     def to_dict(self):
 
